@@ -22,3 +22,7 @@ dl{margin:28px 0}dt{font-weight:700;font-size:1.1rem}dd{color:var(--muted);margi
 footer{border-top:1px solid var(--line)}footer .wrap{padding-block:24px;gap:24px;font-size:.88rem}footer b{margin-right:auto}
 @media(max-width:760px){.hero,.workgrid,.downloads{grid-template-columns:1fr}.hero{padding-block:36px 48px}.workgrid,.downloads{gap:28px}.hero p{max-width:52ch}nav{min-height:60px;font-size:14px}.brand{font-size:24px}.brand img{width:32px}.monitor{box-shadow:4px 4px 0 #0c100d}}
 @media(max-width:380px){nav div,footer .wrap{gap:10px}.brand{gap:5px}}
+footer .wrap{flex-wrap:wrap}
+.notice{padding-block:clamp(36px,6vw,80px)}
+.notice p{max-width:65ch}
+.notice h2{font-size:clamp(30px,4vw,48px);margin-top:1em}
