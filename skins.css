@@ -8,6 +8,10 @@ header, footer { background: var(--panel); }
 }
 .version { color: var(--accent); }
 .lede { max-width: 20ch; font-weight: 700; }
+.introduction { border-top: 1px solid var(--line); align-items: start; }
+.introduction .lede { max-width: 32ch; }
+.introduction div p { max-width: 60ch; margin: 0; }
+.introduction div p + p { margin-top: 1em; }
 .button { background: var(--green); color: var(--deep); padding: .85rem 1.5rem; }
 .button:hover { background: var(--ink); }
 .monitor, .tablet { padding: 10px; }
