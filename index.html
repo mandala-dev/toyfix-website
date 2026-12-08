@@ -16,17 +16,9 @@
       const skin = themeColors.has(requestedSkin) ? requestedSkin : (darkMode.matches ? "terminal" : "xerox");
       document.documentElement.dataset.skin = skin;
       document.querySelector('meta[name="theme-color"]').content = themeColors.get(skin);
-      for (const link of document.querySelectorAll(".skin-picker a")) {
-        if (link.search === "?skin=" + skin) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      }
     }
 
     applySkin();
-    document.addEventListener("DOMContentLoaded", applySkin);
     if (!themeColors.has(requestedSkin)) darkMode.addEventListener("change", applySkin);
   </script>
   <link rel="stylesheet" href="style.css">
@@ -36,9 +28,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><nav class="wrap"><a class="brand" href="./"><img src="assets/toyfix.webp" alt="">ToyFix</a><div><a href="#downloads">Downloads</a><a href="guide/">Guide</a><a href="https://github.com/mandala-dev/toyfix">GitHub ↗</a></div></nav></header>
   <main id="main">
-    <div class="skin-picker wrap" role="group" aria-label="Visual style">
-      <span>Pick a skin</span><a href="?skin=xerox">Xerox Club</a><a href="?skin=terminal">Phosphor CRT</a>
-    </div>
     <section class="hero wrap">
       <div class="intro"><p class="version">Desktop release 0.5</p><h1>ToyFix<span>.</span></h1>
         <p class="lede">A strange little 3D editor and animator</p>
