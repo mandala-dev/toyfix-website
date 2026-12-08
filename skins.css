@@ -1,0 +1,198 @@
+header, footer { background: var(--panel); }
+.brand { color: var(--green); }
+.skin-picker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding-top: 1.1rem;
+  font: .85rem/1.5 ui-monospace, monospace;
+}
+.skin-picker span { margin-right: .4rem; }
+.skin-picker a {
+  border: 1px solid var(--line);
+  padding: .3rem .75rem;
+  border-radius: 2rem;
+  text-decoration: none;
+}
+.skin-picker a:hover { text-decoration: underline; }
+.skin-picker [aria-current] { color: var(--bg); background: var(--ink); }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(42px, 5vw, 78px) clamp(56px, 7vw, 100px);
+}
+.version { color: var(--accent); }
+.lede { max-width: 20ch; font-weight: 700; }
+.button { background: var(--green); color: var(--deep); padding: .85rem 1.5rem; }
+.button:hover { background: var(--ink); }
+.monitor, .tablet { padding: 10px; }
+.monitor figcaption, .tablet figcaption { color: var(--ink); }
+.features { margin: 0; padding-inline-start: 1.25em; }
+.features li + li { margin-top: .25em; }
+.features li::marker { color: var(--accent); }
+.workflow h2, #editor h2, #physics h2 { color: var(--accent); }
+kbd { border-color: var(--line); }
+::selection { color: var(--deep); background: var(--accent); }
+
+:root[data-skin="xerox"] {
+  color-scheme: light;
+  --bg: #f4eddc;
+  --panel: #e8dfca;
+  --ink: #201d1b;
+  --green: #a42114;
+  --muted: #4a403a;
+  --line: #736659;
+  --accent: #a42114;
+}
+[data-skin="xerox"] body {
+  background-image: radial-gradient(#8a765e44 .65px, transparent .8px);
+  background-size: 4px 4px;
+}
+[data-skin="xerox"] header { background: var(--ink); color: var(--bg); }
+[data-skin="xerox"] header a:is(:hover, :focus-visible), [data-skin="xerox"] .brand { color: #ffba97; }
+[data-skin="xerox"] .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: repeating-linear-gradient(45deg, var(--ink) 0 3px, transparent 3px 11px);
+  inset: 14% 3% auto auto;
+  width: 46%;
+  height: 74%;
+  border-radius: 0;
+  transform: rotate(4deg);
+}
+[data-skin="xerox"] .hero h1 {
+  --logo-ink: var(--ink);
+  --logo-dot-core: 65%;
+  --logo-dot-edge: 73%;
+  --logo-shadow: none;
+}
+[data-skin="xerox"] h2 { font-family: Georgia, serif; }
+[data-skin="xerox"] .version {
+  display: inline-block;
+  color: var(--bg);
+  background: var(--ink);
+  padding: .2em .6em;
+  transform: rotate(-2deg);
+}
+[data-skin="xerox"] .button, [data-skin="xerox"] .skin-picker a { border-radius: 0; }
+[data-skin="xerox"] .button { color: white; box-shadow: 4px 4px var(--ink); }
+[data-skin="xerox"] .button:hover { background: var(--ink); }
+[data-skin="xerox"] figure {
+  position: relative;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  box-shadow: 6px 6px var(--ink);
+}
+[data-skin="xerox"] figure::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 36%;
+  width: 26%;
+  height: 21px;
+  background: #e2b764dc;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+[data-skin="xerox"] figure :is(video,img) { border-radius: 0; }
+[data-skin="xerox"] ::selection { background: var(--ink); color: var(--bg); }
+@media (max-width: 760px) {
+  [data-skin="xerox"] .hero::before { inset: auto 5% 7%; width: 88%; height: 32%; }
+  .skin-picker { justify-content: flex-start; }
+}
+
+:root[data-skin="terminal"] {
+  --bg: #080e0b;
+  --panel: #111b15;
+  --ink: #e8eee1;
+  --green: #84ff50;
+  --accent: #9eef80;
+  --muted: #b7c8b7;
+  --line: #506750;
+  --deep: #091208;
+  --shell: #e5e6db;
+  --mono: ui-monospace, "DejaVu Sans Mono", monospace;
+}
+[data-skin="terminal"] body { font-family: var(--mono); }
+[data-skin="terminal"] header { background: var(--shell); color: var(--deep); }
+[data-skin="terminal"] header a:is(:hover, :focus-visible) { color: #24521b; outline-color: currentColor; }
+[data-skin="terminal"] .brand { color: var(--deep); font-family: inherit; }
+:is([data-skin="terminal"], [data-skin="xerox"]) .hero h1 {
+  font: bold clamp(4rem, 8vw, 7rem)/1.15 ui-monospace, "DejaVu Sans Mono", monospace;
+  letter-spacing: -.08em;
+  transform: none;
+  text-shadow: none;
+  color: var(--logo-ink, var(--green));
+}
+@supports (background-clip: text) {
+  :is([data-skin="terminal"], [data-skin="xerox"]) .hero h1 {
+    background: radial-gradient(circle, var(--logo-ink, var(--green)) var(--logo-dot-core, 48%), transparent var(--logo-dot-edge, 58%)) 0 0 / .055em .055em;
+    background-clip: text;
+    color: transparent;
+    filter: var(--logo-shadow, drop-shadow(0 0 4px #72ff442f));
+  }
+}
+:is([data-skin="terminal"], [data-skin="xerox"]) h1 span {
+  display: inline-block;
+  width: .44em;
+  height: .77em;
+  overflow: hidden;
+  text-indent: -2em;
+  vertical-align: baseline;
+  background: radial-gradient(circle, var(--green) 54%, transparent 65%) 0 0 / .11em .11em;
+  color: transparent;
+  margin-left: .1em;
+}
+[data-skin="terminal"] h2 {
+  font: bold clamp(2rem, 4vw, 3.5rem)/1.1 var(--mono);
+  letter-spacing: -.06em;
+}
+[data-skin="terminal"] .version::before { content: "> " / ""; }
+[data-skin="terminal"] :is(.button, .skin-picker a, kbd) { border-radius: 2px; }
+[data-skin="terminal"] .button { box-shadow: 3px 3px #385f30; }
+[data-skin="terminal"] .skin-picker [aria-current] { background: var(--green); }
+[data-skin="terminal"] figure {
+  position: relative;
+  background: var(--bg);
+  border: 2px solid var(--shell);
+  border-radius: 6% 4% 3% 5% / 8% 7% 4% 5%;
+  padding: clamp(12px, 1.65vw, 24px);
+  box-shadow: none;
+}
+[data-skin="terminal"] figure::before {
+  content: "";
+  position: absolute;
+  inset: 3px -6px -5px 4px;
+  border: 1px solid var(--muted);
+  border-radius: 5% 5% 4% 3% / 7% 8% 3% 5%;
+  pointer-events: none;
+}
+[data-skin="terminal"] .monitor::after {
+  content: "";
+  position: absolute;
+  inset: 100% 11% auto 9%;
+  height: .65rem;
+  border: 1px solid var(--shell);
+  border-top: 0;
+  transform: skewX(8deg);
+}
+[data-skin="terminal"] figure :is(video, img) {
+  border: 1px solid var(--accent);
+  border-radius: 6% 5% 4% 5% / 9% 8% 6% 7%;
+  background: var(--bg);
+}
+[data-skin="terminal"] figcaption {
+  color: var(--muted);
+  padding: .75rem .4rem .1rem;
+}
+[data-skin="terminal"] .workflow {
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, #0002 3px 4px);
+}
+@media (forced-colors: active) {
+  :is([data-skin="terminal"], [data-skin="xerox"]) .hero h1 { color: CanvasText; }
+}
