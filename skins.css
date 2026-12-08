@@ -196,3 +196,8 @@ kbd { border-color: var(--line); }
 @media (forced-colors: active) {
   :is([data-skin="terminal"], [data-skin="xerox"]) .hero h1 { color: CanvasText; }
 }
+
+.faq { align-items: start; border-top: 1px solid var(--line); }
+.faq h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+.faq p { max-width: 62ch; margin: .5rem 0 0; }
+.faq p + h3 { margin-top: 1.75rem; }
