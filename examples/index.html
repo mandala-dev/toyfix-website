@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-skin="xerox">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eddc">
+  <meta name="description" content="Build Chrome Duel in ToyFix from 73 primitives. Download the projects, trigger a robot breakup on contact, record the action and direct the camera cuts.">
+  <title>Examples · Chrome Duel — ToyFix</title>
+  <link rel="icon" href="../assets/toyfix.webp">
+  <script>
+    const requestedSkin = new URLSearchParams(location.search).get("skin");
+    const themeColors = new Map([["xerox", "#f4eddc"], ["terminal", "#080e0b"]]);
+    const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applySkin() {
+      const skin = themeColors.has(requestedSkin) ? requestedSkin : (darkMode.matches ? "terminal" : "xerox");
+      document.documentElement.dataset.skin = skin;
+      document.querySelector('meta[name="theme-color"]').content = themeColors.get(skin);
+    }
+
+    applySkin();
+    if (!themeColors.has(requestedSkin)) darkMode.addEventListener("change", applySkin);
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../skins.css">
+  <link rel="stylesheet" href="examples.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap"><a class="brand" href="../"><img src="../assets/toyfix.webp" alt="">ToyFix</a><div><a href="../#downloads">Downloads</a><a href="../guide/">Guide</a><a href="https://github.com/mandala-dev/toyfix">GitHub ↗</a></div></nav></header>
+  <main id="main">
+    <div class="wrap title"><h1>Examples</h1></div>
+    <article id="chrome-duel">
+      <div class="wrap workgrid opening">
+        <div>
+          <h2>Chrome Duel</h2>
+          <p>Redline fires. A gold bolt drifts across the arena. When it reaches Breakwater, the robot’s chest flies out from under its helmet and both arms tumble away.</p>
+          <p>Build the two robots from 73 boxes and cylinders, record the collision once, then shoot it from three cameras.</p>
+          <a class="button" href="chrome-duel.zip" download>Download the projects ↓</a>
+        </div>
+        <figure class="monitor">
+          <video width="960" height="540" controls playsinline preload="none" poster="duel-18.webp" aria-label="Chrome Duel, a silent six-second animation of two robots in an arena">
+            <source src="chrome-duel.mp4" type="video/mp4">
+            <a href="chrome-duel.mp4">Watch Chrome Duel</a>
+          </video>
+          <figcaption><span>Chrome Duel · 6 s</span><span>960 × 540 · 24 fps</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap lesson">
+        <section>
+          <h3>Choose a starting point</h3>
+          <p>Extract the whole ZIP. Keep each project beside the files that share its name. In ToyFix 0.8, press <kbd>Ctrl+O</kbd> and choose a scene.</p>
+          <dl>
+            <dt>stage.toyfix</dt><dd>An empty arena view with the same framing and 144 frames. Use <kbd>Ctrl+Shift+S</kbd> to save a working copy before you start building.</dd>
+            <dt>chrome-duel.toyfix</dt><dd>The live experiment. Press <kbd>F5</kbd> to fire, <kbd>F7</kbd> to try again and <kbd>Esc</kbd> to return to editing. <a href="#collision">Try a miss</a> to see what triggers the breakup.</dd>
+            <dt>chrome-duel-take.toyfix</dt><dd>The finished edit. Press <kbd>F12</kbd> and play the movie, or <a href="#cuts">move a camera cut</a> and watch the same collision again.</dd>
+          </dl>
+        </section>
+        <section id="build">
+          <h3>Build the arena and the two fighters</h3>
+          <p>Start with the floor. Clear the selection by double-tapping the Focus button. Press <kbd>A</kbd>, choose <strong>Box</strong>, then click <strong>Dimensions</strong> beside the new object’s name. Enter <code>15, 0.34, 6</code> in the X, Y and Z fields. Rename it <code>arena</code> with <kbd>F2</kbd>. Press <kbd>M</kbd>, <kbd>Y</kbd>, type <code>-0.17</code> and press <kbd>Enter</kbd>. The top now sits at Y = 0.</p>
+          <p>Build <code>redline</code> as another root box. Select it before adding a windshield. The pane starts at the chest’s centre, so moving it along Z by <code>0.518</code> puts it just proud of the front. Reselect the chest before adding the second pane. Test the hierarchy by moving the chest, then undo the move. Both panes should follow.</p>
+          <p>Give Breakwater seven independent roots. Two shins support the hip box, the chest sits on the hips, and the helmet and shoulders rest on the chest. The shins end at Y = 1.30, the hips at 1.86 and the chest at 2.84. Those matching heights let gravity hold the stack together. Attach the face to the helmet and each arm to its own shoulder.</p>
+          <details>
+            <summary>Nine Phong colours</summary>
+            <p>Use <strong>Add → Material</strong> for each colour. Select a mesh, press <kbd>O</kbd> then <kbd>M</kbd> to assign the material. Open <strong>Object → Material</strong> and edit <code>baseColor</code> using the RGB values below. Keep the default Phong shader and shininess of 32. Editing a shared colour updates every part painted with it.</p>
+            <ul class="palette"><li><i style="background:rgb(240 33 15)"></i><b>vermilion</b> <code>0.94 0.13 0.06</code></li>
+<li><i style="background:rgb(255 161 14)"></i><b>saffron</b> <code>1 0.63 0.055</code></li>
+<li><i style="background:rgb(6 102 122)"></i><b>petrol</b> <code>0.025 0.4 0.48</code></li>
+<li><i style="background:rgb(33 245 186)"></i><b>mint</b> <code>0.13 0.96 0.73</code></li>
+<li><i style="background:rgb(27 36 54)"></i><b>iron</b> <code>0.105 0.14 0.21</code></li>
+<li><i style="background:rgb(212 224 219)"></i><b>pearl</b> <code>0.83 0.88 0.86</code></li>
+<li><i style="background:rgb(110 43 173)"></i><b>violet</b> <code>0.43 0.17 0.68</code></li>
+<li><i style="background:rgb(64 82 102)"></i><b>deck</b> <code>0.25 0.32 0.4</code></li>
+<li><i style="background:rgb(31 194 250)"></i><b>glass</b> <code>0.12 0.76 0.98</code></li>
+</ul>
+          </details>
+          <h4>Parts list</h4>
+          <p>Clear the selection for each <strong>Root</strong>. Otherwise select only the named parent. Set dimensions immediately after adding each shape. Move along each local axis with <kbd>M</kbd> before rotating with <kbd>R</kbd>. For example, rotate a wheel 90° around X to face the camera. Turn the crown 32° around Y in the negative direction once its face and crests are attached.</p>
+          <details><summary>Arena · 12 parts</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Arena dimensions"><table><thead><tr><th>Name</th><th>Parent</th><th>Shape</th><th>Size XYZ</th><th>Move XYZ</th><th>Rotate</th><th>Paint</th></tr></thead><tbody>
+<tr><th scope="row">arena</th><td>Root</td><td>Box</td><td>15 0.34 6</td><td>0 -0.17 0</td><td>—</td><td>deck</td></tr>
+<tr><th scope="row">farrail</th><td>arena</td><td>Box</td><td>14.6 0.025 0.055</td><td>0 0.18 -2.7</td><td>—</td><td>mint</td></tr>
+<tr><th scope="row">nearrail</th><td>arena</td><td>Box</td><td>14.6 0.025 0.055</td><td>0 0.18 2.7</td><td>—</td><td>mint</td></tr>
+<tr><th scope="row">mark0</th><td>arena</td><td>Box</td><td>0.07 0.025 0.32</td><td>-6 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark1</th><td>arena</td><td>Box</td><td>0.07 0.025 0.18</td><td>-4.5 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark2</th><td>arena</td><td>Box</td><td>0.07 0.025 0.32</td><td>-3 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark3</th><td>arena</td><td>Box</td><td>0.07 0.025 0.18</td><td>-1.5 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark4</th><td>arena</td><td>Box</td><td>0.07 0.025 0.32</td><td>0 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark5</th><td>arena</td><td>Box</td><td>0.07 0.025 0.18</td><td>1.5 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark6</th><td>arena</td><td>Box</td><td>0.07 0.025 0.32</td><td>3 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark7</th><td>arena</td><td>Box</td><td>0.07 0.025 0.18</td><td>4.5 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">mark8</th><td>arena</td><td>Box</td><td>0.07 0.025 0.32</td><td>6 0.18 2.4</td><td>—</td><td>pearl</td></tr>
+</tbody></table></div></details>
+<details><summary>Redline · 28 parts</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Redline dimensions"><table><thead><tr><th>Name</th><th>Parent</th><th>Shape</th><th>Size XYZ</th><th>Move XYZ</th><th>Rotate</th><th>Paint</th></tr></thead><tbody>
+<tr><th scope="row">redline</th><td>Root</td><td>Box</td><td>1.6 1.03 1</td><td>-3.95 2.45 -0.4</td><td>—</td><td>vermilion</td></tr>
+<tr><th scope="row">boot0</th><td>redline</td><td>Box</td><td>0.79 0.56 1.14</td><td>-0.49 -2.16 0.11</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">shin0</th><td>redline</td><td>Box</td><td>0.62 0.76 0.76</td><td>-0.49 -1.62 0</td><td>—</td><td>vermilion</td></tr>
+<tr><th scope="row">thigh0</th><td>redline</td><td>Box</td><td>0.5 0.64 0.59</td><td>-0.42 -0.95 0</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">windshield0</th><td>redline</td><td>Box</td><td>0.67 0.35 0.08</td><td>-0.39 0.17 0.518</td><td>—</td><td>glass</td></tr>
+<tr><th scope="row">horn0</th><td>redline</td><td>Box</td><td>0.11 0.47 0.23</td><td>-0.4 1.17 0.01</td><td>—</td><td>saffron</td></tr>
+<tr><th scope="row">wheel0</th><td>redline</td><td>Cylinder</td><td>0.53 0.19 0.53</td><td>-0.49 -1.62 0.39</td><td>X 90°</td><td>iron</td></tr>
+<tr><th scope="row">hub0</th><td>redline</td><td>Cylinder</td><td>0.24 0.07 0.24</td><td>-0.49 -1.62 0.5</td><td>X 90°</td><td>saffron</td></tr>
+<tr><th scope="row">boot1</th><td>redline</td><td>Box</td><td>0.79 0.56 1.14</td><td>0.49 -2.16 0.11</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">shin1</th><td>redline</td><td>Box</td><td>0.62 0.76 0.76</td><td>0.49 -1.62 0</td><td>—</td><td>vermilion</td></tr>
+<tr><th scope="row">thigh1</th><td>redline</td><td>Box</td><td>0.5 0.64 0.59</td><td>0.42 -0.95 0</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">windshield1</th><td>redline</td><td>Box</td><td>0.67 0.35 0.08</td><td>0.39 0.17 0.518</td><td>—</td><td>glass</td></tr>
+<tr><th scope="row">horn1</th><td>redline</td><td>Box</td><td>0.11 0.47 0.23</td><td>0.4 1.17 0.01</td><td>—</td><td>saffron</td></tr>
+<tr><th scope="row">wheel1</th><td>redline</td><td>Cylinder</td><td>0.53 0.19 0.53</td><td>0.49 -1.62 0.39</td><td>X 90°</td><td>iron</td></tr>
+<tr><th scope="row">hub1</th><td>redline</td><td>Cylinder</td><td>0.24 0.07 0.24</td><td>0.49 -1.62 0.5</td><td>X 90°</td><td>saffron</td></tr>
+<tr><th scope="row">belt</th><td>redline</td><td>Box</td><td>1.2 0.3 0.76</td><td>0 -0.6 0</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">helmet</th><td>redline</td><td>Box</td><td>0.75 0.65 0.7</td><td>0.1 0.85 0</td><td>—</td><td>vermilion</td></tr>
+<tr><th scope="row">visor</th><td>redline</td><td>Box</td><td>0.63 0.14 0.08</td><td>0.18 0.91 0.36</td><td>—</td><td>saffron</td></tr>
+<tr><th scope="row">jaw</th><td>redline</td><td>Box</td><td>0.42 0.24 0.14</td><td>0.18 0.67 0.34</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">grille0</th><td>redline</td><td>Box</td><td>1.04 0.04 0.05</td><td>0 -0.16 0.525</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">grille1</th><td>redline</td><td>Box</td><td>1.04 0.04 0.05</td><td>0 -0.245 0.525</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">grille2</th><td>redline</td><td>Box</td><td>1.04 0.04 0.05</td><td>0 -0.33 0.525</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">fender</th><td>redline</td><td>Box</td><td>0.57 0.74 0.92</td><td>-0.99 0.18 0</td><td>Z -13°</td><td>saffron</td></tr>
+<tr><th scope="row">gauntlet</th><td>redline</td><td>Box</td><td>0.57 0.67 0.69</td><td>-1.12 -0.4 0.08</td><td>—</td><td>vermilion</td></tr>
+<tr><th scope="row">knuckles</th><td>redline</td><td>Box</td><td>0.45 0.32 0.56</td><td>-1.08 -0.83 0.14</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">gunarm</th><td>redline</td><td>Box</td><td>0.85 0.58 0.72</td><td>1.02 -0.04 0</td><td>—</td><td>saffron</td></tr>
+<tr><th scope="row">barrel</th><td>redline</td><td>Cylinder</td><td>0.47 1.1 0.47</td><td>1.62 0.01 0</td><td>Z 90°</td><td>iron</td></tr>
+<tr><th scope="row">muzzle</th><td>redline</td><td>Cylinder</td><td>0.59 0.22 0.59</td><td>2.14 0.01 0</td><td>Z 90°</td><td>vermilion</td></tr>
+</tbody></table></div></details>
+<details><summary>Breakwater · 30 parts</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Breakwater dimensions"><table><thead><tr><th>Name</th><th>Parent</th><th>Shape</th><th>Size XYZ</th><th>Move XYZ</th><th>Rotate</th><th>Paint</th></tr></thead><tbody>
+<tr><th scope="row">greave0</th><td>Root</td><td>Box</td><td>0.62 1.3 0.78</td><td>2.66 0.65 0</td><td>—</td><td>petrol</td></tr>
+<tr><th scope="row">toe0</th><td>greave0</td><td>Box</td><td>0.7 0.32 1.06</td><td>0 -0.49 0.18</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">knee0</th><td>greave0</td><td>Box</td><td>0.45 0.39 0.11</td><td>0 0.34 0.41</td><td>—</td><td>mint</td></tr>
+<tr><th scope="row">greave1</th><td>Root</td><td>Box</td><td>0.62 1.3 0.78</td><td>3.54 0.65 0</td><td>—</td><td>petrol</td></tr>
+<tr><th scope="row">toe1</th><td>greave1</td><td>Box</td><td>0.7 0.32 1.06</td><td>0 -0.49 0.18</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">knee1</th><td>greave1</td><td>Box</td><td>0.45 0.39 0.11</td><td>0 0.34 0.41</td><td>—</td><td>mint</td></tr>
+<tr><th scope="row">gearbox</th><td>Root</td><td>Box</td><td>1.56 0.56 0.82</td><td>3.1 1.58 0</td><td>—</td><td>violet</td></tr>
+<tr><th scope="row">buckle</th><td>gearbox</td><td>Box</td><td>0.49 0.24 0.11</td><td>0 0 0.43</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">breakwater</th><td>Root</td><td>Box</td><td>1.92 0.98 1.04</td><td>3.1 2.35 0</td><td>—</td><td>petrol</td></tr>
+<tr><th scope="row">chevron0</th><td>breakwater</td><td>Box</td><td>0.78 0.2 0.1</td><td>-0.39 0.02 0.55</td><td>Z -24°</td><td>mint</td></tr>
+<tr><th scope="row">chevron1</th><td>breakwater</td><td>Box</td><td>0.78 0.2 0.1</td><td>0.39 0.02 0.55</td><td>Z 24°</td><td>mint</td></tr>
+<tr><th scope="row">reactor</th><td>breakwater</td><td>Cylinder</td><td>0.39 0.12 0.39</td><td>0 -0.04 0.61</td><td>X 90°</td><td>saffron</td></tr>
+<tr><th scope="row">crown</th><td>Root</td><td>Box</td><td>0.67 0.74 0.68</td><td>3.1 3.21 0</td><td>Y -32°</td><td>violet</td></tr>
+<tr><th scope="row">mask</th><td>crown</td><td>Box</td><td>0.55 0.38 0.12</td><td>-0.06 0.02 0.35</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">optic</th><td>crown</td><td>Box</td><td>0.47 0.105 0.07</td><td>-0.08 0.08 0.42</td><td>—</td><td>mint</td></tr>
+<tr><th scope="row">crest0</th><td>crown</td><td>Box</td><td>0.12 0.48 0.21</td><td>-0.29 0.44 0</td><td>Z 18°</td><td>mint</td></tr>
+<tr><th scope="row">pauldron0</th><td>Root</td><td>Box</td><td>0.55 0.43 0.83</td><td>2.39 3.055 0</td><td>—</td><td>violet</td></tr>
+<tr><th scope="row">guard0</th><td>pauldron0</td><td>Box</td><td>0.4 0.42 0.9</td><td>-0.32 0.02 0</td><td>Z -15°</td><td>mint</td></tr>
+<tr><th scope="row">upperarm0</th><td>pauldron0</td><td>Box</td><td>0.39 0.59 0.53</td><td>-0.45 -0.41 0</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">forearm0</th><td>pauldron0</td><td>Box</td><td>0.48 0.58 0.61</td><td>-0.49 -0.91 0.12</td><td>—</td><td>petrol</td></tr>
+<tr><th scope="row">claw0</th><td>pauldron0</td><td>Box</td><td>0.39 0.28 0.46</td><td>-0.45 -1.3 0.18</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">crest1</th><td>crown</td><td>Box</td><td>0.12 0.48 0.21</td><td>0.29 0.44 0</td><td>Z -18°</td><td>mint</td></tr>
+<tr><th scope="row">pauldron1</th><td>Root</td><td>Box</td><td>0.55 0.43 0.83</td><td>3.81 3.055 0</td><td>—</td><td>violet</td></tr>
+<tr><th scope="row">guard1</th><td>pauldron1</td><td>Box</td><td>0.4 0.42 0.9</td><td>0.32 0.02 0</td><td>Z 15°</td><td>mint</td></tr>
+<tr><th scope="row">upperarm1</th><td>pauldron1</td><td>Box</td><td>0.39 0.59 0.53</td><td>0.45 -0.41 0</td><td>—</td><td>iron</td></tr>
+<tr><th scope="row">forearm1</th><td>pauldron1</td><td>Box</td><td>0.48 0.58 0.61</td><td>0.49 -0.91 0.12</td><td>—</td><td>petrol</td></tr>
+<tr><th scope="row">claw1</th><td>pauldron1</td><td>Box</td><td>0.39 0.28 0.46</td><td>0.45 -1.3 0.18</td><td>—</td><td>pearl</td></tr>
+<tr><th scope="row">aegis</th><td>forearm0</td><td>Cylinder</td><td>0.89 0.18 1.05</td><td>-0.22 -0.04 0.34</td><td>X 90°</td><td>violet</td></tr>
+<tr><th scope="row">shieldface</th><td>forearm0</td><td>Cylinder</td><td>0.73 0.09 0.89</td><td>-0.22 -0.04 0.44</td><td>X 90°</td><td>mint</td></tr>
+<tr><th scope="row">shieldboss</th><td>forearm0</td><td>Cylinder</td><td>0.28 0.11 0.32</td><td>-0.22 -0.04 0.5</td><td>X 90°</td><td>petrol</td></tr>
+</tbody></table></div></details>
+<details><summary>Sunbolt · 3 parts</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Sunbolt dimensions"><table><thead><tr><th>Name</th><th>Parent</th><th>Shape</th><th>Size XYZ</th><th>Move XYZ</th><th>Rotate</th><th>Paint</th></tr></thead><tbody>
+<tr><th scope="row">sunbolt</th><td>Root</td><td>Box</td><td>0.54 0.24 0.24</td><td>-1.54 2.46 -0.4</td><td>—</td><td>saffron</td></tr>
+<tr><th scope="row">boltcap</th><td>sunbolt</td><td>Cylinder</td><td>0.32 0.33 0.32</td><td>0.15 0 0</td><td>Z 90°</td><td>saffron</td></tr>
+<tr><th scope="row">bolttail</th><td>sunbolt</td><td>Cylinder</td><td>0.16 0.33 0.16</td><td>-0.3 0 0</td><td>Z 90°</td><td>vermilion</td></tr>
+</tbody></table></div></details>
+
+          <h4>Light the stage</h4>
+          <p>Add three point lights at the root. Place the warm key above Redline and the cool fill near Breakwater. The third light catches the top edges from behind. Set colour and intensity under <strong>Object → Light</strong>.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Point lights"><table>
+            <thead><tr><th>Light</th><th>Position XYZ</th><th>RGB</th><th>Intensity</th></tr></thead>
+            <tbody><tr><th>softbox</th><td>−3 7 5</td><td>1 0.95 0.87</td><td>58</td></tr>
+            <tr><th>bounce</th><td>5 4 5</td><td>0.69 0.85 1</td><td>30</td></tr>
+            <tr><th>backlight</th><td>2 6 −3</td><td>0.50 0.83 1</td><td>22</td></tr></tbody>
+          </table></div>
+        </section>
+        <section id="collision">
+          <h3>Make the hit release the chest</h3>
+          <p>Enable <strong>Window → Show physics controls</strong>. Select each root below and open <strong>Physics → Body settings</strong>. Choose Box and match its dimensions to the root mesh. Leave the decorative children free of bodies so they travel with their parent.</p>
+          <ul>
+            <li>Make <code>arena</code> static. Give <code>greave0</code> and <code>greave1</code> dynamic bodies with friction 0.70. Make <code>gearbox</code> dynamic with the defaults.</li>
+            <li>Make <code>crown</code> dynamic with friction 0.24. Give both pauldrons dynamic bodies with friction 0.19.</li>
+            <li>Set <code>breakwater</code> to <strong>Switchable</strong>, friction 0.32. Under <strong>Push</strong>, choose world axes and enter <code>3.5, 2.4, −1.7</code>. This gives the chest its sideways, upward and backward motion when it releases.</li>
+            <li>Set <code>sunbolt</code> to <strong>Dynamic</strong>, bounce 0.15 and density 2. Under <strong>Starting motion</strong> set velocity to <code>2.5, 0, 0</code>. The bolt starts moving as soon as the simulation begins.</li>
+          </ul>
+          <p>Select just <code>sunbolt</code> and <code>breakwater</code> together. Choose <strong>Physics → Release cue</strong> and pick the sentence that releases <code>breakwater</code> when <code>sunbolt</code> touches it. The chest stays fixed until contact. Once it moves, the three pieces balanced on it lose their support.</p>
+          <figure class="tablet"><img src="duel-42.webp" width="960" height="540" loading="lazy" alt="The chest tips away from the hips as Breakwater’s helmet lifts off"><figcaption>Frame 43 · The helmet lifts clear of the moving chest.</figcaption></figure>
+          <h4>Give Redline a kick</h4>
+          <p>Select <code>redline</code>, press <kbd>O</kbd> then <kbd>C</kbd>, and choose <strong>New clip…</strong>. Name it <code>kickback</code>. Key the starting pose with <kbd>K</kbd>. At each local frame below, pose the chest, then press <kbd>K</kbd> again. The values are offsets from the original pose. Leave all other channels at their defaults.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Recoil keys"><table>
+            <thead><tr><th>Local frame</th><th>0</th><th>2</th><th>5</th><th>12</th><th>18</th></tr></thead>
+            <tbody><tr><th>Move X</th><td>0</td><td>−0.12</td><td>−0.17</td><td>−0.06</td><td>0</td></tr>
+            <tr><th>Rotate Z</th><td>0°</td><td>3°</td><td>4°</td><td>1°</td><td>0°</td></tr></tbody>
+          </table></div>
+          <p>Press <kbd>Esc</kbd> to leave the clip in the library. Save and close your project. Copy <code>chrome-duel.toyfix.inter</code> beside your working file and rename the copy to match it. For <code>my-duel.toyfix</code>, use <code>my-duel.toyfix.inter</code>.</p>
+          <details><summary>How the interaction file works</summary>
+            <p>The bolt travels along X. The other two axes are locked so gravity cannot pull it below the chest. Each extra box covers a hanging forearm, with its size followed by its offset from the shoulder. The one start rule plays Redline’s recoil. ToyFix stores the release cue in the scene itself.</p>
+            <pre><code>version: 1
+physics_engine: bullet3
+physics:
+  sunbolt:
+    body: dynamic
+    box: 0.54 0.24 0.24
+    # The arcade bolt flies level. Its starting speed is editable in Body settings.
+    linear_factor: 1 0 0
+  # Each shoulder and its hanging forearm fall together.
+  pauldron0:
+    body: dynamic
+    box: 0.55 0.43 0.83
+    extra_box: 0.46 1.22 0.58 -0.50 -0.81 0.12
+  pauldron1:
+    body: dynamic
+    box: 0.55 0.43 0.83
+    extra_box: 0.46 1.22 0.58 0.50 -0.81 0.12
+rules:
+  recoil:
+    when: start
+    do: play kickback redline</code></pre>
+          </details>
+          <p><strong>Try a miss.</strong> Reopen the project and run it with <kbd>F5</kbd>. The bolt should reach the chest about 1.35 seconds in. Exit with <kbd>Esc</kbd>, reverse the bolt’s X velocity to −2.5 and try again. Redline still recoils, but Breakwater should stay upright. Restore 2.5 before recording.</p>
+        </section>
+        <section id="cuts">
+          <h3>Record once and choose the shots</h3>
+          <p>Start from the live project at frame 1. Open <kbd>F6</kbd> and use the automatic recording set. Press <kbd>Shift+F5</kbd>, then <kbd>Space</kbd> to advance the movie. Let all six seconds run. Press <kbd>Enter</kbd> to keep the take and <kbd>Shift+Enter</kbd> to place it at frame 1. Scrub through frames 32–40 to find the first movement of the chest.</p>
+          <p>If you built the scene yourself, restore the original viewport with <kbd>V</kbd>, <kbd>R</kbd>, <kbd>E</kbd>, clear the selection and add a camera named <code>ringside</code>. The live download already includes it. For each new shot, return to <strong>&lt;viewport&gt;</strong>, pan with Shift and the middle mouse button, zoom with the wheel, then add a camera from that view.</p>
+          <ol>
+            <li><strong>Frame 1 · ringside.</strong> Keep both characters in view so the viewer sees where the bolt starts.</li>
+            <li><strong>Frame 26 · Impact.</strong> Frame the helmet and chest with room on the left for the approaching bolt. This gives the viewer about a third of a second to anticipate the hit.</li>
+            <li><strong>Frame 51 · ringside.</strong> Return to the wide camera as the arms separate.</li>
+            <li><strong>Frame 93 · Aftermath.</strong> Frame the right side of the floor to catch the last few bounces.</li>
+          </ol>
+          <figure class="tablet"><img src="duel-93.webp" width="960" height="540" loading="lazy" alt="Breakwater’s legs remain standing among the scattered parts on the right of the stage"><figcaption>Frame 94 · The final camera frames the debris on the floor.</figcaption></figure>
+          <p>At each cut, use the arrows around the camera icon to choose the shot, then press <kbd>C</kbd>. Check the sequence in <kbd>F12</kbd> Render View. Try dragging the cut at 26 to frame 22. Scrub across the edit and notice how much longer the bolt spends in close-up. The recorded collision stays on the same frame.</p>
+          <p>Save the project. With Python 3 and FFmpeg with libx264 installed on your desktop, choose <strong>Project → Export video…</strong> and select an MP4 destination. The full range, frames 1–144, gives you six seconds at 24 fps.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap"><b>ToyFix</b><a href="https://github.com/mandala-dev/toyfix">Source on GitHub ↗</a><a href="https://github.com/mandala-dev/toyfix/blob/main/LICENSE">MIT license</a><a href="../#faq">FAQ</a><a href="../privacy/">Privacy</a></div></footer>
+</body></html>

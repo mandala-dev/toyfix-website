@@ -1,0 +1,28 @@
+.title { padding-top: clamp(32px, 5vw, 64px); }
+.title h1 { font-size: clamp(3rem, 9vw, 7rem); }
+.opening { padding-block: 24px clamp(36px, 5vw, 72px); }
+.opening h2, .lesson a, summary { color: var(--accent); }
+.lesson { border-top: 1px solid var(--line); padding-bottom: 4rem; }
+.lesson section { max-width: 860px; margin-inline: auto; padding-top: 2rem; }
+.lesson h3 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: .6em 0; }
+.lesson h4 { font-size: 1.3rem; margin-bottom: 0; }
+.lesson :is(p, dd, li) { max-width: 70ch; }
+.lesson li + li { margin-top: .6em; }
+.lesson figure { max-width: 670px; margin-block: 2rem; }
+.lesson :is(code, dt) { overflow-wrap: anywhere; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: bold; padding-block: 1rem; }
+.scroll, pre { overflow-x: auto; margin-bottom: 1rem; background: var(--panel); }
+pre { padding: 1rem; font-size: .9rem; }
+table { width: 100%; text-align: left; border-collapse: collapse; white-space: nowrap; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .6rem; border-bottom: 1px solid var(--line); }
+.palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding: 0; gap: .75rem; }
+.palette li { display: flex; align-items: center; gap: .65rem; }
+.lesson .palette li { margin: 0; }
+.palette i { width: 1.2rem; height: 1.2rem; border: 1px solid var(--line); }
+.palette code { font-size: .9rem; }
+@media (max-width: 520px) {
+  nav { flex-wrap: wrap; padding-block: .6rem; gap: .5rem; }
+  .lesson :is(ul,ol):not(.palette) { padding-inline-start: 1.25rem; }
+  .button { font-size: .95rem; padding-inline: 1rem; }
+}
